@@ -19,19 +19,19 @@ type LoggedViperSettings map[string]any
 
 const defaultPullInterval = 30 * time.Second
 
-// ErrPullIntervalTooShort is caused by pull-interval being too short.
-var ErrPullIntervalTooShort = errors.New("pull-interval is too short")
+// errPullIntervalTooShort is caused by pull-interval being too short.
+var errPullIntervalTooShort = errors.New("pull-interval is too short")
 
-// ErrRepliesPerPageInvalid is caused by replies-per-page being an integer less
+// errRepliesPerPageInvalid is caused by replies-per-page being an integer less
 // than 1.
-var ErrRepliesPerPageInvalid = errors.New("replies-per-page must be greater than or equal to 1")
+var errRepliesPerPageInvalid = errors.New("replies-per-page must be greater than or equal to 1")
 
-// ErrSuperuserTripcodesRequireSalt is caused by setting superuser-tripcodes but
+// errSuperuserTripcodesRequireSalt is caused by setting superuser-tripcodes but
 // not setting tripcode-salt.
-var ErrSuperuserTripcodesRequireSalt = errors.New("superuser-tripcodes requires tripcode-salt to be set")
+var errSuperuserTripcodesRequireSalt = errors.New("superuser-tripcodes requires tripcode-salt to be set")
 
-// ErrTLSCertKeyTogether is caused by setting only one of tls-cert and tls-key.
-var ErrTLSCertKeyTogether = errors.New("tls-cert and tls-key must be used together")
+// errTLSCertKeyTogether is caused by setting only one of tls-cert and tls-key.
+var errTLSCertKeyTogether = errors.New("tls-cert and tls-key must be used together")
 
 // NewViper returns a new viper.Viper with flags configured and the command
 // line parsed.
@@ -137,21 +137,21 @@ func validateViper(vipr *viper.Viper) error {
 	var errs []error
 
 	if vipr.GetInt("replies-per-page") < 1 {
-		errs = append(errs, ErrRepliesPerPageInvalid)
+		errs = append(errs, errRepliesPerPageInvalid)
 	}
 
 	if len(vipr.GetStringSlice("superuser-tripcodes")) > 0 && vipr.GetString("tripcode-salt") == "" {
-		errs = append(errs, ErrSuperuserTripcodesRequireSalt)
+		errs = append(errs, errSuperuserTripcodesRequireSalt)
 	}
 
 	if (vipr.GetString("tls-cert") == "") != (vipr.GetString("tls-key") == "") {
-		errs = append(errs, ErrTLSCertKeyTogether)
+		errs = append(errs, errTLSCertKeyTogether)
 	}
 
 	allowUnsafeConfig, _ := strconv.ParseBool(os.Getenv( //nolint:errcheck // unset or invalid means false
 		"TMPBBS_ALLOW_UNSAFE_CONFIG"))
 	if !allowUnsafeConfig && vipr.GetDuration("pull-interval") < defaultPullInterval {
-		errs = append(errs, fmt.Errorf("%w: must be at least %s", ErrPullIntervalTooShort, defaultPullInterval))
+		errs = append(errs, fmt.Errorf("%w: must be at least %s", errPullIntervalTooShort, defaultPullInterval))
 	}
 
 	return errors.Join(errs...)

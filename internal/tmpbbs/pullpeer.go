@@ -32,9 +32,9 @@ type pullPeer struct {
 
 const minClientTimeout = 15 * time.Second
 
-// ErrTrustedCAParsing is caused by failure to parse any trusted CA
+// errTrustedCAParsing is caused by failure to parse any trusted CA
 // certificates from a PEM file.
-var ErrTrustedCAParsing = errors.New("error parsing trusted CA certificates")
+var errTrustedCAParsing = errors.New("error parsing trusted CA certificates")
 
 // RunPullPeers creates a PullPeer for each peer address and starts syncing.
 // It calculates a time to wait before starting for each peer so they run
@@ -52,7 +52,7 @@ func RunPullPeers(ctx context.Context, addresses []string, trustedCAPath string,
 
 		caCertPool = x509.NewCertPool()
 		if !caCertPool.AppendCertsFromPEM(pemCerts) {
-			return fmt.Errorf("%w: %s", ErrTrustedCAParsing, trustedCAPath)
+			return fmt.Errorf("%w: %s", errTrustedCAParsing, trustedCAPath)
 		}
 	}
 
