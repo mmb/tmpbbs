@@ -115,7 +115,7 @@ func (dp *displayPost) ParentDisplayPost() *displayPost {
 
 // RepliesNav returns a [template.HTML] with navigation links based on the
 // current page.
-func (dp *displayPost) RepliesNav(currentPage int, perPage int, liClass string) template.HTML {
+func (dp *displayPost) RepliesNav(currentPage int, perPage int) template.HTML {
 	if dp.Replies.Len() == 0 {
 		return ""
 	}
@@ -142,9 +142,7 @@ func (dp *displayPost) RepliesNav(currentPage int, perPage int, liClass string) 
 		}
 	}
 
-	return template.HTML(
-		fmt.Sprintf(`<li class=%q id="replies-nav">%s</li>`, liClass,
-			strings.Join(links, " / "))) // #nosec G203 -- no user input
+	return template.HTML(strings.Join(links, " / ")) // #nosec G203 -- no user input
 }
 
 // RepliesPage returns a page of the posts's replies.
