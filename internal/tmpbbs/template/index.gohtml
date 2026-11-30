@@ -5,7 +5,7 @@
 {{- if .IsSuperuser }} <span title="{{ .Printer.Sprintf "Superuser" }}" class="superuser">&#11088;</span>{{ end -}}
 {{- if .IsOriginalPoster }} <span title="{{ .Printer.Sprintf "Original Poster" }}" class="op">&#127793;</span>{{ end -}}
 {{ end }} <time datetime="{{ .TimeRFC3339 }}">{{ .TimeRFC3339 }}</time>
-{{- if and .Replies .NumReplies }} {{ .NumReplies }}{{ end -}}
+{{- with .NumReplies }} {{ . }}{{ end -}}
 {{ end -}}
 
 {{ define "post" -}}
