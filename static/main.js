@@ -47,7 +47,7 @@ setInterval(updateTimeAgo, timeAgoUpdateInterval)
 class EmojiSuggester {
   static async #fetchSuggestions(query) {
     const params = new URLSearchParams([['q', query]]),
-      response = await fetch(`/emoji-suggest/${commit}?${params}`, { cache: 'default' })
+      response = await fetch(`/emoji-suggest/${commit}?${params}`)
     return response.ok
       ? response.json()
       : []
