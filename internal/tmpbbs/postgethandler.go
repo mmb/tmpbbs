@@ -9,7 +9,7 @@ import (
 	"io"
 	"net/http"
 	"strconv"
-	"strings"
+	"time"
 
 	"golang.org/x/text/message"
 )
@@ -102,23 +102,12 @@ func (pgh *postGetHandler) ServeHTTP(responseWriter http.ResponseWriter, request
 		return
 	}
 
+	responseWriter.Header().Set("Content-Type", "text/html; charset=utf-8")
+
 	sum := sha256.Sum256(page.Bytes())
 	eTag := `"` + hex.EncodeToString(sum[:]) + `"`
 	responseWriter.Header().Set("ETag", eTag)
-
-	if ifNoneMatch := request.Header.Get("If-None-Match"); ifNoneMatch != "" {
-		for checkETag := range strings.SplitSeq(ifNoneMatch, ",") {
-			checkETag = strings.TrimPrefix(strings.TrimSpace(checkETag), "W/")
-			if checkETag == eTag || checkETag == "*" {
-				responseWriter.WriteHeader(http.StatusNotModified)
-
-				return
-			}
-		}
-	}
-
-	responseWriter.Header().Set("Content-Length", strconv.Itoa(page.Len()))
-	_, _ = responseWriter.Write(page.Bytes()) //nolint:errcheck // client is gone, nothing to do with the error
+	http.ServeContent(responseWriter, request, "", time.Time{}, bytes.NewReader(page.Bytes()))
 }
 
 func (pgh *postGetHandler) renderPost(displayPost *displayPost, repliesPage int, w io.Writer) error {
