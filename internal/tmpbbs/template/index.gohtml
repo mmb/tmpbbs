@@ -81,7 +81,9 @@
 </li>
 {{- if eq $class "even" }}{{ $class = "odd" }}{{ else }}{{ $class = "even" }}{{ end -}}
 {{ end }}
-{{ .post.RepliesNav .repliesPage .repliesPerPage $class }}
+{{ with .post.RepliesNav .repliesPage .repliesPerPage -}}
+<li class="{{ $class }}" id="replies-nav">{{ . }}</li>
+{{- end }}
 <li id="replies-end"></li>
 </ul>
 </li>
