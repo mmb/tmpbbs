@@ -4,8 +4,11 @@ import (
 	"crypto/hmac"
 	"crypto/sha256"
 	"encoding/hex"
+	"errors"
+	"fmt"
 	"io"
 	"log/slog"
+	"regexp"
 	"strings"
 )
 
@@ -16,6 +19,11 @@ type Tripcoder struct {
 }
 
 const randomSaltLength = 10 // 10 random bytes (80 bits of entropy) Crockford encodes to a 16 character string
+
+var (
+	errInvalidTripcode = errors.New("tripcode must be 10 lowercase hex characters")
+	tripcodeRegexp     = regexp.MustCompile(`^[0-9a-f]{10}$`)
+)
 
 // NewTripcoder returns a new Tripcoder with the passed in salt. If the salt
 // is empty 10 random bytes are generated that are Crockford Base 32 encoded to
@@ -42,6 +50,10 @@ func NewTripcoder(salt string, superuserTripcodes []string, randReader io.Reader
 		superuserTripcodes: make(map[string]struct{}),
 	}
 	for _, tripcode := range superuserTripcodes {
+		if !tripcodeRegexp.MatchString(tripcode) {
+			return nil, fmt.Errorf("%w: %q", errInvalidTripcode, tripcode)
+		}
+
 		tripcoder.superuserTripcodes[tripcode] = struct{}{}
 	}
 
