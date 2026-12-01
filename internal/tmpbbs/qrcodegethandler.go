@@ -1,7 +1,9 @@
 package tmpbbs
 
 import (
+	"bytes"
 	"net/http"
+	"time"
 
 	"github.com/skip2/go-qrcode"
 )
@@ -18,11 +20,5 @@ func qrCodeGet(responseWriter http.ResponseWriter, request *http.Request) {
 	}
 
 	responseWriter.Header().Set("Content-Type", "image/png")
-
-	_, err = responseWriter.Write(png) // #nosec G705 -- image output
-	if err != nil {
-		http.Error(responseWriter, err.Error(), http.StatusInternalServerError)
-
-		return
-	}
+	http.ServeContent(responseWriter, request, "", time.Time{}, bytes.NewReader(png))
 }
