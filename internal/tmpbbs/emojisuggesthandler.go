@@ -1,12 +1,14 @@
 package tmpbbs
 
 import (
+	"bytes"
 	"cmp"
 	"encoding/json"
 	"fmt"
 	"net/http"
 	"slices"
 	"strings"
+	"time"
 
 	"github.com/kyokomi/emoji/v2"
 )
@@ -47,8 +49,6 @@ func newEmojiSuggestHandler() *emojiSuggestHandler {
 
 // ServeHTTP serves JSON emoji suggestions for autocomplete.
 func (esh *emojiSuggestHandler) ServeHTTP(responseWriter http.ResponseWriter, request *http.Request) {
-	responseWriter.Header().Set("Content-Type", "application/json")
-
 	query := request.URL.Query().Get("q")
 	if len(query) < minQueryLength {
 		http.Error(responseWriter, fmt.Sprintf("query must be a minimum of %d characters", minQueryLength),
@@ -77,13 +77,10 @@ func (esh *emojiSuggestHandler) ServeHTTP(responseWriter http.ResponseWriter, re
 	result = slices.CompactFunc(result, func(a emojiSuggestion, b emojiSuggestion) bool {
 		return a.Suggestion == b.Suggestion
 	})
+	body, _ := json.Marshal(result[:min(len(result), maxResults)]) //nolint:errcheck // can't return an error
 
-	err := json.NewEncoder(responseWriter).Encode(result[:min(len(result), maxResults)])
-	if err != nil {
-		http.Error(responseWriter, err.Error(), http.StatusInternalServerError)
-
-		return
-	}
+	responseWriter.Header().Set("Content-Type", "application/json")
+	http.ServeContent(responseWriter, request, "", time.Time{}, bytes.NewReader(body))
 }
 
 func (es emojiSuggestion) compare(other emojiSuggestion, query string) int {
