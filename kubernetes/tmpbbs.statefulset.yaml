@@ -15,6 +15,7 @@ spec:
       labels:
         app: tmpbbs
     spec:
+      automountServiceAccountToken: false
       containers:
         - env:
             - name: POD_NAME
