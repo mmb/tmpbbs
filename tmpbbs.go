@@ -127,8 +127,8 @@ func run(ctx context.Context) error {
 
 	group, groupCtx := errgroup.WithContext(ctx)
 
-	err = tmpbbs.RunPullPeers(groupCtx, viper.GetStringSlice("pull-peers"), viper.GetString("tls-trusted-ca"),
-		viper.GetDuration("pull-interval"), postStore)
+	err = tmpbbs.StartPullPeers(groupCtx, viper.GetStringSlice("pull-peers"), viper.GetString("tls-trusted-ca"),
+		viper.GetDuration("pull-interval"), postStore, group)
 	if err != nil {
 		return err
 	}

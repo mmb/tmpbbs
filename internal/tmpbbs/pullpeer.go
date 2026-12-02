@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"github.com/mmb/tmpbbs/internal/tmpbbs/proto"
+	"golang.org/x/sync/errgroup"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials"
 	"google.golang.org/grpc/credentials/insecure"
@@ -36,11 +37,11 @@ const minClientTimeout = 15 * time.Second
 // certificates from a PEM file.
 var errTrustedCAParsing = errors.New("error parsing trusted CA certificates")
 
-// RunPullPeers creates a PullPeer for each peer address and starts syncing.
-// It calculates a time to wait before starting for each peer so they run
-// staggered.
-func RunPullPeers(ctx context.Context, addresses []string, trustedCAPath string, interval time.Duration,
-	postStore *PostStore,
+// StartPullPeers creates a pullPeer for each peer address, adds them to an
+// errgroup and starts syncing. It calculates a time to wait before starting
+// for each peer so they run staggered.
+func StartPullPeers(ctx context.Context, addresses []string, trustedCAPath string, interval time.Duration,
+	postStore *PostStore, group *errgroup.Group,
 ) error {
 	var caCertPool *x509.CertPool
 
@@ -61,13 +62,22 @@ func RunPullPeers(ctx context.Context, addresses []string, trustedCAPath string,
 		waitBetween = interval / time.Duration(len(addresses))
 	}
 
-	for index, address := range addresses {
+	peers := make([]*pullPeer, 0, len(addresses))
+	for _, address := range addresses {
 		peer, err := newPullPeer(address, caCertPool, interval, postStore)
 		if err != nil {
 			return err
 		}
 
-		go peer.run(ctx, time.Duration(index)*waitBetween)
+		peers = append(peers, peer)
+	}
+
+	for index, peer := range peers {
+		group.Go(func() error {
+			peer.run(ctx, time.Duration(index)*waitBetween)
+
+			return nil
+		})
 	}
 
 	return nil
