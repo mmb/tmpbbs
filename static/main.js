@@ -19,15 +19,15 @@ const commit = document.querySelector('meta[name="commit"]').content,
   timeAgo = (date) => {
     const secondsAgo = Math.max(0, Math.floor((Date.now() - date.getTime()) / msPerSecond))
     if (secondsAgo < secondsPerMinute) {
-      return relativeTime.format(-secondsAgo, 'second')
+      return relativeTime.format(0, 'second')
     }
     if (secondsAgo < secondsPerHour) {
-      return relativeTime.format(-Math.round(secondsAgo / secondsPerMinute), 'minute')
+      return relativeTime.format(-Math.floor(secondsAgo / secondsPerMinute), 'minute')
     }
     if (secondsAgo < secondsPerDay) {
-      return relativeTime.format(-Math.round(secondsAgo / secondsPerHour), 'hour')
+      return relativeTime.format(-Math.floor(secondsAgo / secondsPerHour), 'hour')
     }
-    return relativeTime.format(-Math.round(secondsAgo / secondsPerDay), 'day')
+    return relativeTime.format(-Math.floor(secondsAgo / secondsPerDay), 'day')
   },
   timeAgoUpdateInterval = 60_000,
   updateTimeAgo = () => {
