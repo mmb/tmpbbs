@@ -50,7 +50,7 @@ textarea {
   margin-inline: 0 8px;
 }
 
-#replies-start, #replies-end {
+#replies-start {
   height: 0;
 }
 
