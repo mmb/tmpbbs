@@ -14,7 +14,7 @@ const qrCodeSize = 256
 func qrCodeGet(responseWriter http.ResponseWriter, request *http.Request) {
 	png, err := qrcode.Encode(request.URL.Query().Get("url"), qrcode.Medium, qrCodeSize)
 	if err != nil {
-		http.Error(responseWriter, err.Error(), http.StatusInternalServerError)
+		http.Error(responseWriter, err.Error(), http.StatusBadRequest)
 
 		return
 	}
