@@ -45,7 +45,7 @@
 {{ template "post" .post }}
 <ul class="post replies">
 {{- if .repliesEnabled }}
-<li class="odd" id="reply-form">
+<li id="reply-form">
 <details open>
 <summary>
 {{ .post.Printer.Sprintf "Reply" }}
@@ -64,10 +64,8 @@
 </details>
 </li>
 {{- end }}
-<li id="replies-start"></li>
-{{- $class := "even" -}}
-{{ range .post.RepliesPage .repliesPage .repliesPerPage }}
-<li class="{{ $class }}">
+{{ range $i, $_ := .post.RepliesPage .repliesPage .repliesPerPage }}
+<li{{ if eq $i 0 }} id="replies-start"{{ end }}>
 {{- if .Body }}
 <details open>
 <summary>
@@ -79,10 +77,9 @@
 {{ template "post_title" . }}
 {{- end }}
 </li>
-{{- if eq $class "even" }}{{ $class = "odd" }}{{ else }}{{ $class = "even" }}{{ end -}}
 {{ end }}
 {{ with .post.RepliesNav .repliesPage .repliesPerPage -}}
-<li class="{{ $class }}" id="replies-nav">{{ . }}</li>
+<li id="replies-nav">{{ . }}</li>
 {{- end }}
 </ul>
 </li>
