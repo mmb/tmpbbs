@@ -55,7 +55,7 @@
 <input type="text" id="title" name="title" placeholder="{{ .post.Printer.Sprintf "Title" }}" autocomplete="off" maxlength="{{ .maxTitleSize }}">
 <input type="text" id="author" name="author" placeholder="{{ .post.Printer.Sprintf "Author#tripcode-secret" }}" maxlength="{{ .maxAuthorSize }}">
 </p>
-<textarea id="body" name="body" placeholder="{{ .post.Printer.Sprintf "Markdown is supported." }}{{ if .emojiEnabled }} {{ .post.Printer.Sprintf "Insert emoji using shortcode between colons (:mushroom: becomes 🍄)." }}{{ end }}"  autocomplete="off" maxlength="{{ .maxBodySize }}"></textarea>
+<textarea id="body" name="body" placeholder="{{ .post.Printer.Sprintf "Markdown is supported." }}{{ if .emojiEnabled }} {{ .post.Printer.Sprintf "Insert emoji using shortcode between colons (:mushroom: becomes 🍄)." }}{{ end }}" autocomplete="off" maxlength="{{ .maxBodySize }}"></textarea>
 {{- if .emojiEnabled }}<div id="emoji-suggestions"></div>{{ end -}}
 <p>
 <input type="submit" value="{{ .post.Printer.Sprintf "Reply" }}">
