@@ -186,11 +186,11 @@ func getWithHeaders(ctx context.Context, url string, headers network.Headers) st
 func mostRecentReplyURL(ctx context.Context, parentURL string) string {
 	Expect(chromedp.Do(ctx,
 		chromedp.Navigate(parentURL),
-		chromedp.WaitVisible("#replies-start + li a"),
+		chromedp.WaitVisible("#replies-start a"),
 	)).To(Succeed())
 
 	replyURL, err := chromedp.Run(ctx,
-		chromedp.Evaluate[string]("document.querySelector('#replies-start + li a').href"),
+		chromedp.Evaluate[string]("document.querySelector('#replies-start a').href"),
 	)
 	Expect(err).NotTo(HaveOccurred())
 

@@ -13,7 +13,7 @@ body {
    padding: 0;
 }
 
-.odd, .even {
+.replies > li {
   padding: 1em;
 }
 
@@ -50,11 +50,7 @@ textarea {
   margin-inline: 0 8px;
 }
 
-#replies-start {
-  height: 0;
-}
-
-.even {
+.replies > li:nth-child(even) {
   background-color: light-dark(rgb(0 0 0 / 8%), rgb(255 255 255 / 8%));
 }
 
