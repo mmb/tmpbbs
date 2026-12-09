@@ -11,7 +11,7 @@ defaults:
     shell: bash
 
 env:
-  DOCKER_HUB_IMAGE: mm62/tmpbbs
+  DOCKER_HUB_IMAGE: docker.io/mm62/tmpbbs
 
 jobs:
   create-release:

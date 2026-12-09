@@ -24,7 +24,7 @@ spec:
                   fieldPath: metadata.name
             - name: TMPBBS_CONFIG_FILE
               value: /config/$(POD_NAME).yaml
-          image: mm62/tmpbbs:v7.0.0
+          image: docker.io/mm62/tmpbbs:v7.0.0@sha256:90b92cb11599d94d03993da275a60777b9aae188d1474148869e761bad460695  # yamllint disable rule:line-length
           livenessProbe:
             httpGet:
               path: /healthz

@@ -39,7 +39,7 @@ or `git clone https://github.com/mmb/tmpbbs.git && cd tmpbbs && go install`.
 ## Container Images
 
 ```sh
-docker run --name tmpbbs --publish 8080:8080 --pull always --rm mm62/tmpbbs:latest
+docker run --name tmpbbs --publish 8080:8080 --pull always --rm docker.io/mm62/tmpbbs:latest
 ```
 
 or
