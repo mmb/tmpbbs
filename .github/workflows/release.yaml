@@ -11,7 +11,7 @@ defaults:
     shell: bash
 
 env:
-  DOCKER_HUB_IMAGE: docker.io/mm62/tmpbbs
+  DOCKER_HUB_IMAGE: mm62/tmpbbs
 
 jobs:
   create-release:
@@ -37,7 +37,7 @@ jobs:
         uses: docker/metadata-action@v6.2.0
         with:
           images: |
-            ${{ env.DOCKER_HUB_IMAGE }}
+            docker.io/${{ env.DOCKER_HUB_IMAGE }}
             ghcr.io/${{ github.repository }}
           tags: |
             type=semver,pattern={{version}}
@@ -84,7 +84,7 @@ jobs:
           body: |
             ### Container Images
 
-            - ${{ env.DOCKER_HUB_IMAGE }}:${{ steps.metadata.outputs.version }}
-            - ghcr.io/${{ github.repository }}:${{ steps.metadata.outputs.version }}
+            - `docker.io/${{ env.DOCKER_HUB_IMAGE }}:${{ steps.metadata.outputs.version }}@${{ steps.push.outputs.digest }}`
+            - `ghcr.io/${{ github.repository }}:${{ steps.metadata.outputs.version }}@${{ steps.push.outputs.digest }}`
           files: release/*
           generate_release_notes: true
