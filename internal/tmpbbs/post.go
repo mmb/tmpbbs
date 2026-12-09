@@ -12,16 +12,16 @@ import (
 
 type post struct {
 	lastActivity         time.Time
-	Time                 time.Time `yaml:"time"`
-	Parent               *post     `yaml:"parent"`
+	Time                 time.Time
+	Parent               *post
 	parentRepliesElement *list.Element
 	postsElement         *list.Element
-	Replies              *list.List `yaml:"replies"`
-	Author               string     `yaml:"author"`
-	Body                 string     `yaml:"body"`
+	Replies              *list.List
+	Author               string `yaml:"author"`
+	Body                 string `yaml:"body"`
 	id                   string
 	Title                string `yaml:"title"`
-	Tripcode             string `yaml:"tripcode"`
+	Tripcode             string
 	superuser            bool
 }
 
