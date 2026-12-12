@@ -9,6 +9,7 @@ configMapGenerator:
 namespace: tmpbbs
 
 resources:
+  - tmpbbs-grpc.service.yaml
   - tmpbbs-http.service.yaml
   - tmpbbs.namespace.yaml
   - tmpbbs.poddisruptionbudget.yaml
