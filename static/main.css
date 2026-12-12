@@ -86,4 +86,8 @@ ul.post:has(> li > p > .emoji:only-child) > li > p > .emoji {
     color: inherit;
     text-decoration: none;
   }
+
+  .replies > li {
+    border-top: 1px solid;
+  }
 }
