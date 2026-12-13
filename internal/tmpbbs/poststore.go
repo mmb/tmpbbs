@@ -47,14 +47,18 @@ func NewPostStore(title string, pruneInterval time.Duration,
 
 // LoadYAML loads Posts from a YAML file on the filesystem into the PostStore.
 func (ps *PostStore) LoadYAML(path string, tripcoder *Tripcoder) error {
-	data, err := os.ReadFile(path)
+	file, err := os.Open(path)
 	if err != nil {
 		return err
 	}
+	defer file.Close()
 
 	var posts []post
 
-	yamlErr := yaml.Unmarshal(data, &posts)
+	decoder := yaml.NewDecoder(file)
+	decoder.KnownFields(true)
+
+	yamlErr := decoder.Decode(&posts)
 	if yamlErr != nil {
 		return yamlErr
 	}
