@@ -8,7 +8,7 @@ require (
 	github.com/chromedp/cdproto v0.161.7
 	github.com/chromedp/chromedp v0.20.1
 	github.com/chromedp/chromedp/remote v0.2.0
-	github.com/onsi/ginkgo/v2 v2.36.0
+	github.com/onsi/ginkgo/v2 v2.37.0
 	github.com/onsi/gomega v1.45.0
 	golang.org/x/text v0.45.0
 )
