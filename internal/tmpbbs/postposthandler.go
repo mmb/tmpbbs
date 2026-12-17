@@ -57,5 +57,5 @@ func (pph *postPostHandler) ServeHTTP(responseWriter http.ResponseWriter, reques
 		return
 	}
 
-	http.Redirect(responseWriter, request, post.Parent.repliesPageURL(1, "replies-start"), http.StatusSeeOther)
+	http.Redirect(responseWriter, request, post.Parent.repliesPageURL(1), http.StatusSeeOther)
 }

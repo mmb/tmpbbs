@@ -138,7 +138,7 @@ func (dp *displayPost) RepliesNav(currentPage int, perPage int) template.HTML {
 		if page == currentPage {
 			links[i] = pageText
 		} else {
-			links[i] = fmt.Sprintf("<a href=%q>%s</a>", dp.repliesPageURL(page, "replies-start"), pageText)
+			links[i] = fmt.Sprintf("<a href=%q>%s</a>", dp.repliesPageURL(page), pageText)
 		}
 	}
 

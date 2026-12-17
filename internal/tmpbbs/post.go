@@ -114,12 +114,8 @@ func (p *post) repliesLastPage(perPage int) int {
 	return max(1, (p.Replies.Len()+perPage-1)/perPage)
 }
 
-func (p *post) repliesPageURL(page int, anchor string) string {
-	if anchor != "" {
-		anchor = "#" + anchor
-	}
-
-	return fmt.Sprintf("%s?p=%d%s", p.URL(), page, anchor)
+func (p *post) repliesPageURL(page int) string {
+	return fmt.Sprintf("%s?p=%d#replies-start", p.URL(), page)
 }
 
 func (p *post) validate() []string {
