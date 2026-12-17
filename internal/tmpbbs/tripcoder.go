@@ -2,6 +2,7 @@ package tmpbbs
 
 import (
 	"crypto/hmac"
+	"crypto/rand"
 	"crypto/sha256"
 	"encoding/hex"
 	"errors"
@@ -28,13 +29,13 @@ var (
 // NewTripcoder returns a new Tripcoder with the passed in salt. If the salt
 // is empty 10 random bytes are generated that are Crockford Base 32 encoded to
 // a 16 character salt.
-func NewTripcoder(salt string, superuserTripcodes []string, randReader io.Reader) (*Tripcoder, error) {
+func NewTripcoder(salt string, superuserTripcodes []string) (*Tripcoder, error) {
 	var saltBytes []byte
 
 	if salt == "" {
 		randomBytes := make([]byte, randomSaltLength)
 
-		_, err := io.ReadFull(randReader, randomBytes)
+		_, err := io.ReadFull(rand.Reader, randomBytes)
 		if err != nil {
 			return nil, err
 		}
