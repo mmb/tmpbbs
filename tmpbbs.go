@@ -43,7 +43,6 @@ package main
 
 import (
 	"context"
-	"crypto/rand"
 	"embed"
 	"fmt"
 	"log/slog"
@@ -107,8 +106,7 @@ func run(ctx context.Context) error {
 	postStore := tmpbbs.NewPostStore(viper.GetString("title"), viper.GetDuration("prune-interval"),
 		viper.GetDuration("prune-max-age"))
 
-	tripcoder, err := tmpbbs.NewTripcoder(viper.GetString("tripcode-salt"), viper.GetStringSlice("superuser-tripcodes"),
-		rand.Reader)
+	tripcoder, err := tmpbbs.NewTripcoder(viper.GetString("tripcode-salt"), viper.GetStringSlice("superuser-tripcodes"))
 	if err != nil {
 		return err
 	}
