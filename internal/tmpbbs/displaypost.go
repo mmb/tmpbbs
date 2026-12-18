@@ -116,10 +116,6 @@ func (dp *displayPost) ParentDisplayPost() *displayPost {
 // RepliesNav returns a [template.HTML] with navigation links based on the
 // current page.
 func (dp *displayPost) RepliesNav(currentPage int, perPage int) template.HTML {
-	if dp.Replies.Len() == 0 {
-		return ""
-	}
-
 	firstPage := 1
 	prevPage := max(currentPage-1, 1)
 	lastPage := dp.repliesLastPage(perPage)
