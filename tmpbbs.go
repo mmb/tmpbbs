@@ -81,7 +81,6 @@ func main() {
 	err := run(ctx)
 	if err != nil {
 		slog.ErrorContext(ctx, "fatal", "error", err)
-		stop()
 		os.Exit(1)
 	}
 
