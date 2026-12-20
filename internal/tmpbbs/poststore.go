@@ -102,10 +102,6 @@ func (ps *PostStore) RunPruner(ctx context.Context) {
 // delete removes all references to a post from the PostStore.
 // Write lock must be obtained before calling.
 func (ps *PostStore) delete(postToDelete *post) {
-	if ps.idMap[postToDelete.id] == nil {
-		return
-	}
-
 	for reply := postToDelete.Replies.Front(); reply != nil; {
 		next := reply.Next()
 		ps.delete(reply.Value.(*post)) //nolint:errcheck,forcetypeassert // only one type
