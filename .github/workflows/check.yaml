@@ -72,7 +72,7 @@ jobs:
       - uses: actions/setup-go@v7.1.0
         with:
           go-version-file: ${{ matrix.dir }}/go.mod
-      - uses: golangci/golangci-lint-action@v9.3.0
+      - uses: golangci/golangci-lint-action@v10.0.0
         with:
           working-directory: ${{ matrix.dir }}
           args: --config=${{ github.workspace }}/.golangci.yaml
