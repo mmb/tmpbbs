@@ -4,8 +4,6 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
-	"os"
-	"strconv"
 	"strings"
 	"time"
 
@@ -148,9 +146,7 @@ func validateViper(vipr *viper.Viper) error {
 		errs = append(errs, errTLSCertKeyTogether)
 	}
 
-	allowUnsafeConfig, _ := strconv.ParseBool(os.Getenv( //nolint:errcheck // unset or invalid means false
-		"TMPBBS_ALLOW_UNSAFE_CONFIG"))
-	if !allowUnsafeConfig && vipr.GetDuration("pull-interval") < defaultPullInterval {
+	if !vipr.GetBool("allow-unsafe-config") && vipr.GetDuration("pull-interval") < defaultPullInterval {
 		errs = append(errs, fmt.Errorf("%w: must be at least %s", errPullIntervalTooShort, defaultPullInterval))
 	}
 
