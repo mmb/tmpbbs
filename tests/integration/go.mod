@@ -5,9 +5,8 @@ go 1.27
 toolchain go1.27.4
 
 require (
-	github.com/chromedp/cdproto v0.162.7
-	github.com/chromedp/chromedp v0.20.1
-	github.com/chromedp/chromedp/remote v0.2.0
+	github.com/chromedp/cdproto v0.162.8
+	github.com/chromedp/chromedp v0.25.0
 	github.com/onsi/ginkgo/v2 v2.40.4
 	github.com/onsi/gomega v1.47.5
 	golang.org/x/text v0.45.0
@@ -15,12 +14,9 @@ require (
 
 require (
 	github.com/Masterminds/semver/v3 v3.5.0 // indirect
-	github.com/go-json-experiment/json v0.0.0-20260820222146-c27c302e5fc3 // indirect
+	github.com/go-json-experiment/json v1.27.2 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-task/slim-sprig/v3 v3.0.0 // indirect
-	github.com/gobwas/httphead v0.1.0 // indirect
-	github.com/gobwas/pool v0.2.1 // indirect
-	github.com/gobwas/ws v1.4.0 // indirect
 	github.com/google/go-cmp v0.7.0 // indirect
 	github.com/google/pprof v0.0.0-20261213200306-ca7c90aa472b // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
