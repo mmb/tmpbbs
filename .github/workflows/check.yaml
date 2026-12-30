@@ -89,6 +89,22 @@ jobs:
           go-version-input:
           output-format: sarif
           output-file: ${{ github.ref == 'refs/heads/main' && 'govulncheck.sarif' || '' }}
+      - name: Deduplicate SARIF stacks
+        # Until https://github.com/golang/go/issues/81953 is fixed
+        if: github.ref == 'refs/heads/main'
+        run: |
+          jq '
+            .runs |= map(
+              .results |= map(
+                if (.stacks | type) == "array" then
+                  .stacks |= unique_by(tojson)
+                else
+                  .
+                end
+              )
+            )
+          ' govulncheck.sarif > govulncheck-fixed.sarif
+          mv govulncheck-fixed.sarif govulncheck.sarif
       - uses: github/codeql-action/upload-sarif@v4.39.7
         if: github.ref == 'refs/heads/main' && (success() || failure())
         with:
