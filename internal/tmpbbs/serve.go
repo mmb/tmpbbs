@@ -17,6 +17,7 @@ func Serve(ctx context.Context, listenAddress string, tlsCertFile string, tlsKey
 		Addr:              listenAddress,
 		Handler:           newLogHandler(serveMux),
 		IdleTimeout:       120 * time.Second, //nolint:mnd // not worth creating a const
+		MaxHeaderBytes:    16 << 10,          //nolint:mnd // not worth creating a const
 		ReadHeaderTimeout: 10 * time.Second,  //nolint:mnd // not worth creating a const
 		ReadTimeout:       15 * time.Second,  //nolint:mnd // not worth creating a const
 		WriteTimeout:      5 * time.Minute,   //nolint:mnd // not worth creating a const
