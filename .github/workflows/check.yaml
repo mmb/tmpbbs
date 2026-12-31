@@ -62,6 +62,9 @@ jobs:
           go generate ./...
           git diff --exit-code
   golangci-lint:
+    permissions:
+      contents: read
+      security-events: write
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -76,7 +79,11 @@ jobs:
       - uses: golangci/golangci-lint-action@v10.0.0
         with:
           working-directory: ${{ matrix.dir }}
-          args: --config=${{ github.workspace }}/.golangci.yaml
+          args: --config=${{ github.workspace }}/.golangci.yaml --output.sarif.path golangci-lint.sarif
+      - uses: github/codeql-action/upload-sarif@v4.39.7
+        if: github.ref == 'refs/heads/main' && (success() || failure())
+        with:
+          sarif_file: golangci-lint.sarif
   govulncheck:
     permissions:
       contents: read
