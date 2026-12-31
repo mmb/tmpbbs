@@ -79,7 +79,7 @@ jobs:
       - uses: golangci/golangci-lint-action@v10.0.0
         with:
           working-directory: ${{ matrix.dir }}
-          args: --config=${{ github.workspace }}/.golangci.yaml --output.sarif.path golangci-lint.sarif
+          args: --config=${{ github.workspace }}/.golangci.yaml --output.sarif.path golangci-lint.sarif --output.text.path stdout
       - uses: github/codeql-action/upload-sarif@v4.39.7
         if: github.ref == 'refs/heads/main' && (success() || failure())
         with:
