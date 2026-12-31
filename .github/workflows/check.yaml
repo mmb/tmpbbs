@@ -114,6 +114,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: hadolint/hadolint-action@v3.5.0
+        with:
+          format: ${{ github.ref == 'refs/heads/main' && 'sarif' || 'tty' }}
+          output-file: ${{ github.ref == 'refs/heads/main' && 'hadolint.sarif' || '/dev/stdout' }}
+      - uses: github/codeql-action/upload-sarif@v4.39.7
+        if: github.ref == 'refs/heads/main' && (success() || failure())
+        with:
+          sarif_file: hadolint.sarif
   htmlhint:
     permissions:
       contents: read
