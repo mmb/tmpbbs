@@ -84,6 +84,7 @@ jobs:
         if: github.ref == 'refs/heads/main' && (success() || failure())
         with:
           sarif_file: golangci-lint.sarif
+          category: golangci-lint-${{ matrix.dir }}
   govulncheck:
     permissions:
       contents: read
