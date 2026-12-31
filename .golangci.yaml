@@ -54,6 +54,8 @@ linters:
     nonamedreturns:
       report-error-in-defer: true
   exclusions:
+    paths:
+      - node_modules
     presets:
       - common-false-positives
       - std-error-handling
